@@ -1,3 +1,5 @@
+Keep the hospitality landing page in `src/routes/index.tsx`; keep its visual tokens and layout rules in `src/styles.css` to preserve the existing TanStack Start architecture.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
