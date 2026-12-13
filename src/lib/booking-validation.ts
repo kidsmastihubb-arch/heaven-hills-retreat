@@ -12,7 +12,11 @@ const phoneSchema = z
 
 export const bookingEnquirySchema = z
   .object({
-    guestName: z.string().trim().min(1, "Please enter your name.").max(100, "Name must be 100 characters or fewer."),
+    guestName: z
+      .string()
+      .trim()
+      .min(1, "Please enter your name.")
+      .max(100, "Name must be 100 characters or fewer."),
     phone: phoneSchema,
     checkIn: z.iso.date(),
     checkOut: z.iso.date(),

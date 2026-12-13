@@ -78,20 +78,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hotel Heaven Hills | Chamba, Himachal Pradesh" },
+      { title: "Hotel Heaven Hills Chamba | Premium Hillside Hotel in Himachal Pradesh" },
       {
         name: "description",
-        content: "A peaceful hillside stay with comfortable rooms, rooftop dining, and warm hospitality in Chamba, Himachal Pradesh.",
+        content:
+          "Experience comfortable hillside accommodation, scenic mountain views, rooftop dining and warm hospitality at Hotel Heaven Hills, Chamba, Himachal Pradesh.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Hotel Heaven Hills | Chamba, Himachal Pradesh" },
+      { name: "author", content: "Hotel Heaven Hills" },
+      { property: "og:title", content: "Hotel Heaven Hills Chamba | Premium Hillside Hotel" },
       {
         property: "og:description",
-        content: "A peaceful hillside stay with comfortable rooms, rooftop dining, and warm hospitality in Chamba, Himachal Pradesh.",
+        content:
+          "Experience comfortable hillside accommodation, scenic mountain views, rooftop dining and warm hospitality at Hotel Heaven Hills, Chamba, Himachal Pradesh.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@heavenhills__" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -105,6 +107,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Hotel",
+          name: "Hotel Heaven Hills",
+          description:
+            "A 3-star hillside hotel with comfortable rooms, rooftop dining and warm hospitality in Chamba, Himachal Pradesh.",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Village Phulnutala, Near Chamba-Saho Bypass Road",
+            addressLocality: "Chamba",
+            addressRegion: "Himachal Pradesh",
+            postalCode: "176318",
+            addressCountry: "IN",
+          },
+          telephone: "+91 86940 00751",
+          url: "https://heaven-hills-retreat.lovable.app/",
+          sameAs: ["https://www.instagram.com/heavenhills__/"],
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.1", reviewCount: "45" },
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

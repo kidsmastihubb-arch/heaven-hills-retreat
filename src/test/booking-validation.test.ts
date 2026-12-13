@@ -34,7 +34,11 @@ describe("booking enquiry validation", () => {
   });
 
   it("rejects missing contact details and unsupported room categories", () => {
-    const result = bookingEnquirySchema.safeParse({ ...validEnquiry, phone: "", roomType: "Suite" });
+    const result = bookingEnquirySchema.safeParse({
+      ...validEnquiry,
+      phone: "",
+      roomType: "Suite",
+    });
 
     expect(result.success).toBe(false);
   });
